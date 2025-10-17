@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 36.2,
+      "left": -144,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 36.2,
+      "left": -105.6,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn3",
+      "top": 36.2,
+      "left": -182.4,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn4",
+      "top": 36.2,
+      "left": -67.2,
+      "attrs": { "color": "yellow", "xray": "1" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -83.2,
+      "left": -220,
+      "attrs": {}
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 115.4, "left": 172.8, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -13.2,
+      "left": 195.8,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "btn4:1.r", "esp:3V3", "green", [ "v0" ] ],
+    [ "btn2:1.r", "esp:3V3", "green", [ "v0" ] ],
+    [ "btn1:1.r", "esp:3V3", "green", [ "v0" ] ],
+    [ "btn3:1.r", "esp:3V3", "green", [ "v0" ] ],
+    [ "btn4:2.l", "esp:33", "green", [ "v38.8", "h71.81" ] ],
+    [ "btn2:2.l", "esp:25", "green", [ "v48.4", "h110.21" ] ],
+    [ "btn1:2.l", "esp:26", "green", [ "v58", "h148.61" ] ],
+    [ "btn3:2.l", "esp:27", "green", [ "v67.6", "h187.01" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v0" ] ],
+    [ "led1:A", "esp:19", "green", [ "v0" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h19.2", "v104.9" ] ],
+    [ "ldr1:VCC", "esp:5V", "red", [ "h28.8", "v268.8" ] ],
+    [ "ldr1:GND", "esp:CMD", "black", [ "h38.4", "v249.2" ] ],
+    [ "ldr1:DO", "esp:D1", "green", [ "h172.8", "v229.8" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h-28.8", "v96", "h-144", "v-28.8" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-19.2", "v-115.6" ] ],
+    [ "relay1:IN", "esp:18", "green", [ "h-38.4", "v-48.2" ] ]
+  ],
+  "dependencies": {}
+}
